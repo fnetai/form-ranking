@@ -32,7 +32,7 @@ most, which next. The person picks the options one after another, and the answer
 list of their values, the first one first. It is the frame of a screen
 (`@fnet/react-layout-asya`) with a list in it.
 
-The documents describe `@fnet/form-ranking` 0.1.1, the first release, on
+The documents describe `@fnet/form-ranking` 0.1.2, on
 `@fnet/react-layout-asya` 0.2.5, built with the Flownet CLI after 1.28.0.
 
 ## Documents

@@ -124,11 +124,11 @@ export default (props) => {
     else props.actionClick?.();
   };
 
-  const validate = (value) => {
-    if (value.length >= least) return true;
-    // "All of them" is said only when all of them are asked for.
-    return least === options.length ? say('required') : say('min', least);
-  };
+  // What is said when fewer are ranked than asked for. "All of them" is said only when all
+  // of them are asked for.
+  const tooFew = () => (least === options.length ? say('required') : say('min', least));
+
+  const validate = (value) => (value.length >= least ? true : tooFew());
 
   const onKeyDown = (event) => {
     const all = [...(group.current?.querySelectorAll('[data-option]') || [])];
@@ -161,8 +161,9 @@ export default (props) => {
   return (
     <Layout
       {...props}
-      // A list is always something to send; whether it may go is what validate says.
-      answer={{ value: ranked, validate, hint: input.hint }}
+      // An order with nothing in it is no answer to the frame, and it asks validate only
+      // about an answer: so when some are asked for, the frame is told that one is required.
+      answer={{ value: ranked, required: least > 0, messages: { required: tooFew() }, validate, hint: input.hint }}
       actionAnswer={send}
     >
       <div

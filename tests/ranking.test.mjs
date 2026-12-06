@@ -92,6 +92,28 @@ test('required: every option has to be ranked', async () => {
   await screen.remove();
 });
 
+test('nothing ranked at all: required and min say so too, and do not send an empty order', async () => {
+  let { answers, screen } = await show({ options: ['A', 'B', 'C'], required: true });
+  await ok();
+  assert.equal(message(), 'Please put all of them in order.');
+  assert.deepEqual(answers, []);
+  await screen.remove();
+
+  ({ answers, screen } = await show({ options: ['A', 'B', 'C'], min: 1 }));
+  await ok();
+  assert.equal(message(), 'Please rank at least 1.');
+  assert.deepEqual(answers, []);
+  await click(row('B'));
+  await ok();
+  assert.deepEqual(answers, [['B']]);
+  await screen.remove();
+
+  ({ answers, screen } = await show({ options: ['A', 'B', 'C'], max: 2, required: true, messages: { min: 'En az {n}.' } }));
+  await ok();
+  assert.equal(message(), 'En az 2.');
+  await screen.remove();
+});
+
 test('without required an empty order can be sent; min asks for a few', async () => {
   let { answers, screen } = await show({ options: ['A', 'B', 'C'] });
   await ok();

@@ -54,7 +54,7 @@ queries:
 
 # `@fnet/form-ranking`
 
-The reference for `@fnet/form-ranking` 0.1.1, the first release, on `@fnet/react-layout-asya`
+The reference for `@fnet/form-ranking` 0.1.2, on `@fnet/react-layout-asya`
 0.2.5, built with the Flownet CLI after 1.28.0. Each statement is a test in
 `tests/ranking.test.mjs`, which picks and moves the options in a DOM. The form was also gone
 through by hand in Chrome and looked at in three sizes (see "Looking at it").
@@ -147,6 +147,10 @@ said to be disabled. Giving a number back opens them again.
 
 `messages.required` and `messages.min` give other words; `{n}` in `min` is the number.
 
+The same is said when nothing is ranked at all. (In 0.1.1 an order with nothing in it was
+sent without a word, also with `required` or `min`: the frame does not ask a form about an
+empty answer. Found by a flow that asked for at least one; fixed in 0.1.2.)
+
 ## The keyboard
 
 | Key | Does |
@@ -190,6 +194,7 @@ run.
 | `Please rank at least 2.` | `min`, or `required` with `max`, and fewer are ranked | rank more |
 | an option cannot be picked and is pale | `max` are ranked already | give a number back, then pick it |
 | the answer is `[]` | nothing was ranked, and nothing asked for it | `required: true` or `min` |
+| the answer is `[]` although `required` or `min` is set | `@fnet/form-ranking` 0.1.1 | 0.1.2 or later |
 | the answer has the labels, not short values | the options are texts | write them as `{ value, label }` |
 
 ## Looking at it
