@@ -206,4 +206,4 @@ at 390×844, 320×568 and 1280×800; the top three was picked, moved and sent by
 ## Tests
 
 `fnode build`, then `frun test`: `tests/ranking.test.mjs` runs on the built package with
-React and a DOM (jsdom) from `.workspace`.
+React and a DOM (jsdom) from the workspace of the project, where `frun test` runs them.
